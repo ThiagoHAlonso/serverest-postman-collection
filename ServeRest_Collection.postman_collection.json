@@ -50,7 +50,7 @@
   ],
   "item": [
     {
-      "name": "🔐 Login",
+      "name": "Login",
       "description": "Autenticação de usuário. Retorna um Bearer Token válido por 10 minutos que deve ser usado nas rotas protegidas.",
       "item": [
         {
@@ -77,7 +77,7 @@
                   "    pm.expect(json.authorization).to.include('Bearer');",
                   "    // Salva o token automaticamente na variável da collection",
                   "    pm.collectionVariables.set('token', json.authorization);",
-                  "    console.log('✅ Token salvo:', json.authorization);",
+                  "    console.log('Token salvo:', json.authorization);",
                   "});",
                   "",
                   "pm.test('Tempo de resposta menor que 2000ms', function () {",
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "👤 Usuários",
+      "name": " Usuários",
       "description": "CRUD completo de usuários da loja virtual.\n\nNota: para cadastrar um usuário administrador, use `\"administrador\": \"true\"`.",
       "item": [
         {
@@ -388,7 +388,7 @@
                   "    pm.expect(json).to.have.property('_id');",
                   "    // Salva o ID para usar nos próximos requests",
                   "    pm.collectionVariables.set('usuarioId', json._id);",
-                  "    console.log('✅ usuarioId salvo:', json._id);",
+                  "    console.log('usuarioId salvo:', json._id);",
                   "});",
                   "",
                   "pm.test('Mensagem de cadastro correto', function () {",
@@ -416,7 +416,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["usuarios"]
             },
-            "description": "Cria um novo usuário administrador.\n\n✅ O Test Script salva o `_id` retornado na variável {{usuarioId}} automaticamente.\n\nNota: emails devem ser únicos. O Pre-request script gera um email único com timestamp."
+            "description": "Cria um novo usuário administrador.\n\n O Test Script salva o `_id` retornado na variável {{usuarioId}} automaticamente.\n\nNota: emails devem ser únicos. O Pre-request script gera um email único com timestamp."
           }
         },
         {
@@ -570,7 +570,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["usuarios", "{{usuarioId}}"]
             },
-            "description": "Remove um usuário pelo ID.\n\n⚠️ Usuários com carrinho ativo não podem ser deletados (retorna 400)."
+            "description": "Remove um usuário pelo ID.\n\n Usuários com carrinho ativo não podem ser deletados (retorna 400)."
           }
         },
         {
@@ -607,8 +607,8 @@
       ]
     },
     {
-      "name": "📦 Produtos",
-      "description": "CRUD completo de produtos da loja.\n\n⚠️ POST, PUT e DELETE requerem autenticação de usuário administrador.\nO Token Bearer deve estar na variável {{token}} (gerado pelo request de Login).",
+      "name": " Produtos",
+      "description": "CRUD completo de produtos da loja.\n\n POST, PUT e DELETE requerem autenticação de usuário administrador.\nO Token Bearer deve estar na variável {{token}} (gerado pelo request de Login).",
       "item": [
         {
           "name": "GET - Listar Todos os Produtos",
@@ -760,7 +760,7 @@
                   "    var json = pm.response.json();",
                   "    pm.expect(json).to.have.property('_id');",
                   "    pm.collectionVariables.set('produtoId', json._id);",
-                  "    console.log('✅ produtoId salvo:', json._id);",
+                  "    console.log(' produtoId salvo:', json._id);",
                   "});",
                   "",
                   "pm.test('Mensagem de cadastro correto', function () {",
@@ -793,7 +793,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["produtos"]
             },
-            "description": "Cria um novo produto. Requer token de administrador no header Authorization.\n\n✅ O Test Script salva o `_id` na variável {{produtoId}}.\n\n⚠️ O nome do produto deve ser único no sistema."
+            "description": "Cria um novo produto. Requer token de administrador no header Authorization.\n\n O Test Script salva o `_id` na variável {{produtoId}}.\n\n O nome do produto deve ser único no sistema."
           }
         },
         {
@@ -922,14 +922,14 @@
               "host": ["{{baseUrl}}"],
               "path": ["produtos", "{{produtoId}}"]
             },
-            "description": "Remove um produto pelo ID.\n\n⚠️ Produtos presentes em carrinhos ativos não podem ser deletados. Deve-se cancelar o carrinho antes."
+            "description": "Remove um produto pelo ID.\n\n Produtos presentes em carrinhos ativos não podem ser deletados. Deve-se cancelar o carrinho antes."
           }
         }
       ]
     },
     {
       "name": "🛒 Carrinhos",
-      "description": "Gerenciamento de carrinhos de compra.\n\n⚠️ Todas as rotas de Carrinhos requerem autenticação de usuário (não precisa ser admin).\n\nRegras importantes:\n- Cada usuário pode ter apenas 1 carrinho\n- Um produto não pode aparecer duplicado no mesmo carrinho\n- Use DELETE /concluir-compra para finalizar e remover o carrinho\n- Use DELETE /cancelar-compra para cancelar e repor o estoque",
+      "description": "Gerenciamento de carrinhos de compra.\n\n Todas as rotas de Carrinhos requerem autenticação de usuário (não precisa ser admin).\n\nRegras importantes:\n- Cada usuário pode ter apenas 1 carrinho\n- Um produto não pode aparecer duplicado no mesmo carrinho\n- Use DELETE /concluir-compra para finalizar e remover o carrinho\n- Use DELETE /cancelar-compra para cancelar e repor o estoque",
       "item": [
         {
           "name": "GET - Listar Todos os Carrinhos",
@@ -1077,7 +1077,7 @@
                   "    var json = pm.response.json();",
                   "    pm.expect(json).to.have.property('_id');",
                   "    pm.collectionVariables.set('carrinhoId', json._id);",
-                  "    console.log('✅ carrinhoId salvo:', json._id);",
+                  "    console.log(' carrinhoId salvo:', json._id);",
                   "});"
                 ]
               }
@@ -1186,7 +1186,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["carrinhos", "concluir-compra"]
             },
-            "description": "Conclui a compra do carrinho do usuário autenticado.\n\n✅ Comportamento:\n- Remove o carrinho do sistema\n- NÃO repõe o estoque dos produtos (a compra foi concluída)\n- Só afeta o carrinho do usuário cujo token foi passado"
+            "description": "Conclui a compra do carrinho do usuário autenticado.\n\n Comportamento:\n- Remove o carrinho do sistema\n- NÃO repõe o estoque dos produtos (a compra foi concluída)\n- Só afeta o carrinho do usuário cujo token foi passado"
           }
         },
         {
@@ -1225,7 +1225,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["carrinhos", "cancelar-compra"]
             },
-            "description": "Cancela a compra e descarta o carrinho do usuário autenticado.\n\n⚠️ Diferença do concluir-compra:\n- Remove o carrinho\n- REPÕE o estoque dos produtos (a compra NÃO foi concluída)\n- Útil para testes de cancelamento de pedido"
+            "description": "Cancela a compra e descarta o carrinho do usuário autenticado.\n\n Diferença do concluir-compra:\n- Remove o carrinho\n- REPÕE o estoque dos produtos (a compra NÃO foi concluída)\n- Útil para testes de cancelamento de pedido"
           }
         },
         {
